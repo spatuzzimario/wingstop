@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WingsTop — Strategy that takes off</title>
+  <meta name="description" content="WingsTop is a consultancy that turns strategy into traction — brand, growth, and AI-powered execution." />
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#111a33;
+      --muted:#aab3d6;
+      --text:#eef1ff;
+      --accent:#7c5cff;
+      --accent2:#2dd4bf;
+      --line:rgba(255,255,255,.12);
+      --shadow: 0 14px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 500px at 15% -10%, rgba(124,92,255,.35), transparent 55%),
+        radial-gradient(1000px 500px at 90% 0%, rgba(45,212,191,.20), transparent 55%),
+        radial-gradient(900px 500px at 20% 120%, rgba(45,212,191,.12), transparent 55%),
+        var(--bg);
+      line-height:1.55;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding: 22px 18px 70px}
+    header{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, rgba(11,16,32,.85), rgba(11,16,32,.55));
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      max-width:var(--max);
+      margin:0 auto;
+      padding: 14px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      text-decoration:none;
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+    .logo{
+      width:36px; height:36px; border-radius:12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 8px 22px rgba(124,92,255,.25);
+      display:grid; place-items:center;
+      font-weight:900;
+    }
+    .brand small{display:block; font-weight:600; color:var(--muted); letter-spacing:.2px}
+    nav ul{list-style:none; margin:0; padding:0; display:flex; gap:14px; flex-wrap:wrap}
+    nav a{
+      text-decoration:none;
+      padding:8px 10px;
+      border-radius:12px;
+      color:var(--muted);
+    }
+    nav a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+    .cta{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:8px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      color:var(--text);
+      padding:10px 14px;
+      border-radius:14px;
+      text-decoration:none;
+      font-weight:650;
+      cursor:pointer;
+    }
+    .btn:hover{transform: translateY(-1px); background:rgba(255,255,255,.06)}
+    .btn.primary{
+      border-color:transparent;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 14px 38px rgba(124,92,255,.22);
+      color:#081025;
+    }
+
+    /* Hero */
+    .hero{
+      padding: 54px 0 22px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 22px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){
+      .hero{grid-template-columns:1fr; padding-top:34px}
+    }
+    .hero h1{
+      margin:0 0 10px;
+      font-size: clamp(34px, 4vw, 54px);
+      line-height:1.05;
+      letter-spacing:-.8px;
+    }
+    .hero p{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 60ch;
+    }
+    .tag{
+      display:inline-flex; gap:10px; align-items:center;
+      background: rgba(255,255,255,.06);
+      border:1px solid var(--line);
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-weight:650;
+      margin-bottom: 14px;
+    }
+    .tag b{color:var(--text)}
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .heroCard{
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:14px;
+      min-height: 280px;
+    }
+    .mini{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .pill{
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+    }
+    .pill .k{color:var(--muted); font-weight:650; font-size:.9rem}
+    .pill .v{font-size:1.15rem; font-weight:800; margin-top:4px}
+    .muted{color:var(--muted)}
+    .section{
+      padding: 22px 0;
+      margin-top: 10px;
+    }
+    .section h2{
+      margin:0 0 10px;
+      font-size: 1.6rem;
+      letter-spacing:-.3px;
+    }
+    .section p{margin:0; color:var(--muted)}
+    .grid3{
+      margin-top: 14px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 980px){.grid3{grid-template-columns:1fr}}
+    .box{
+      padding: 18px;
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+    }
+    .box h3{margin:0 0 6px; font-size:1.1rem}
+    .box p{margin:0; color:var(--muted)}
+    .badge{
+      display:inline-flex;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight:700;
+      color: var(--text);
+      margin-bottom: 10px;
+      font-size: .85rem;
+    }
+
+    /* Story block */
+    .story{
+      margin-top: 14px;
+      padding: 22px;
+    }
+    .story blockquote{
+      margin: 0;
+      padding: 0;
+      color: var(--text);
+      font-size: 1.05rem;
+    }
+    .story .line{
+      margin-top: 12px;
+      border-top: 1px dashed rgba(255,255,255,.18);
+      padding-top: 14px;
+      color: var(--muted);
+    }
+
+    /* Process */
+    .steps{
+      margin-top: 14px;
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 980px){.steps{grid-template-columns:1fr}}
+    .step{
+      padding: 16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: 16px;
+    }
+    .step .n{
+      width:32px;height:32px;border-radius:12px;
+      display:grid;place-items:center;
+      background: rgba(124,92,255,.22);
+      border:1px solid rgba(124,92,255,.35);
+      font-weight:900;
+      margin-bottom: 10px;
+    }
+    .step h4{margin:0 0 6px}
+    .step p{margin:0; color:var(--muted)}
+
+    /* Footer + form */
+    .contact{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 980px){.contact{grid-template-columns:1fr}}
+    form{
+      display:grid; gap:10px;
+      padding: 18px;
+    }
+    input, textarea{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.22);
+      color: var(--text);
+      outline:none;
+    }
+    input::placeholder, textarea::placeholder{color: rgba(170,179,214,.75)}
+    textarea{min-height: 110px; resize: vertical}
+    .fineprint{font-size:.9rem; color: var(--muted)}
+    footer{
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="#top" aria-label="WingsTop Home">
+      <div class="logo">W</div>
+      <div>
+        WingsTop
+        <small>Consultancy • Strategy → Execution</small>
+      </div>
+    </a>
+
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#story">Story</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">How we work</a></li>
+        <li><a href="#proof">Proof</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="cta">
+      <a class="btn" href="#contact">Get in touch</a>
+      <a class="btn primary" href="#contact">Book a free 20-min call</a>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <!-- HERO -->
+  <section class="hero" aria-label="Hero">
+    <div>
+      <div class="tag">
+        <span>🚀</span>
+        <span><b>WingsTop</b> helps teams go from “ideas” to <b>impact</b>.</span>
+      </div>
+
+      <h1>Strategy that takes off.<br/>Execution that lands.</h1>
+      <p>
+        We partner with brands and founders to clarify the positioning, unlock growth,
+        and build AI-powered ways of working — without the fluff.
+      </p>
+
+      <div class="cta">
+        <a class="btn primary" href="#contact">Book a free 20-min call</a>
+        <a class="btn" href="#services">See services</a>
+      </div>
+
+      <p class="fineprint" style="margin-top:12px;">
+        Typical engagements: brand & go-to-market, retail & eCommerce growth, AI enablement, and operating cadences.
+      </p>
+    </div>
+
+    <div class="card heroCard" aria-label="Highlights">
+      <div>
+        <div class="badge">What you get</div>
+        <div class="mini">
+          <div class="pill">
+            <div class="k">Clarity</div>
+            <div class="v">A sharp story</div>
+          </div>
+          <div class="pill">
+            <div class="k">Focus</div>
+            <div class="v">1–3 big bets</div>
+          </div>
+          <div class="pill">
+            <div class="k">Speed</div>
+            <div class="v">Weeks, not months</div>
+          </div>
+          <div class="pill">
+            <div class="k">Momentum</div>
+            <div class="v">A system to scale</div>
+          </div>
+        </div>
+      </div>
+      <div class="muted">
+        <span class="mono">WingsTop</span> is built for leaders who want fewer slides and more outcomes.
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story" class="section" aria-label="Story">
+    <h2>The WingsTop story</h2>
+    <p>Why we exist, what we believe, and what “WingsTop” actually means.</p>
+
+    <div class="card story">
+      <blockquote>
+        <p>
+          WingsTop started with a simple observation: most teams don’t lack ideas — they lack lift.
+          Meetings multiply, priorities blur, and execution gets grounded.
+        </p>
+        <p>
+          So we built a consultancy around a different promise: <b>give strategy wings</b> and
+          take it all the way to the <b>top</b> — where decisions are clear, teams align,
+          and results show up in the numbers.
+        </p>
+        <p>
+          Our approach blends <b>brand clarity</b>, <b>commercial traction</b>, and <b>AI-enabled execution</b>.
+          Not AI for hype — AI for faster planning, smarter content workflows, and better decisions.
+        </p>
+      </blockquote>
+
+      <div class="line">
+        <b>Our belief:</b> when the story is sharp and the system is simple, growth becomes repeatable.
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section" aria-label="Services">
+    <h2>What we do</h2>
+    <p>Pick one module, or combine them into a full growth program.</p>
+
+    <div class="grid3">
+      <div class="box">
+        <div class="badge">01 • Brand & Positioning</div>
+        <h3>Make the message unforgettable</h3>
+        <p>
+          Positioning, value prop, brand narrative, offer architecture, messaging frameworks,
+          and a simple playbook your teams can actually use.
+        </p>
+      </div>
+
+      <div class="box">
+        <div class="badge">02 • Growth & Go-to-Market</div>
+        <h3>Turn strategy into traction</h3>
+        <p>
+          Launch plans, retail/eCom growth sprints, portfolio prioritization,
+          campaign strategy, and KPI dashboards built for action.
+        </p>
+      </div>
+
+      <div class="box">
+        <div class="badge">03 • AI Enablement</div>
+        <h3>Build your unfair speed advantage</h3>
+        <p>
+          Practical AI workflows for content, insights, planning, and internal knowledge.
+          Prompts, tool stacks, governance, and team training.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="section" aria-label="Process">
+    <h2>How we work</h2>
+    <p>A clear process designed to move fast, keep alignment, and ship.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <h4>Diagnose</h4>
+        <p>We find the real constraint: story, audience, channel, offer, or execution.</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h4>Design</h4>
+        <p>We craft the few moves that matter: positioning + 1–3 growth bets.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h4>Deploy</h4>
+        <p>We ship assets, plans, and workflows — then align stakeholders quickly.</p>
+      </div>
+      <div class="step">
+        <div class="n">4</div>
+        <h4>Scale</h4>
+        <p>We build a repeatable operating system: cadence, KPIs, and AI assist.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section id="proof" class="section" aria-label="Proof">
+    <h2>Proof, not promises</h2>
+    <p>Use these as placeholders and replace with your real results when ready.</p>
+
+    <div class="grid3">
+      <div class="box">
+        <div class="badge">Outcome</div>
+        <h3>Sharper decision-making</h3>
+        <p>Teams align around fewer priorities, with clearer owners and timelines.</p>
+      </div>
+      <div class="box">
+        <div class="badge">Outcome</div>
+        <h3>Faster content & planning</h3>
+        <p>AI-enabled workflows reduce cycle time and keep quality consistent.</p>
+      </div>
+      <div class="box">
+        <div class="badge">Outcome</div>
+        <h3>More predictable growth</h3>
+        <p>From ad hoc activity to a system: strategy → execution → learning loops.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section" aria-label="Contact">
+    <h2>Let’s build lift</h2>
+    <p>Send a message, or swap the form with your email + Calendly link.</p>
+
+    <div class="contact">
+      <div class="card" style="padding:18px;">
+        <div class="badge">Contact</div>
+        <p class="muted" style="margin-top:6px;">
+          <b>Email:</b> hello@wingstop.consult (replace)<br/>
+          <b>Location:</b> Remote / EMEA<br/>
+          <b>Best for:</b> Brand & growth leaders, founders, and teams moving fast.
+        </p>
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn primary" href="mailto:hello@wingstop.consult?subject=WingsTop%20—%20Intro%20call&body=Hi%20WingsTop%2C%0A%0AI%E2%80%99d%20like%20to%20book%20a%20quick%20intro%20call.%20Here%E2%80%99s%20my%20context%3A%0A%0A-%20Company%3A%0A-%20Goal%3A%0A-%20Timeline%3A%0A-%20Links%3A%0A%0AThanks!">
+            Email us
+          </a>
+          <a class="btn" href="#top">Back to top</a>
+        </div>
+        <p class="fineprint" style="margin-top:14px;">
+          Tip: change the domain, then connect this page to your hosting (Wix, Framer, Webflow, or GitHub Pages).
+        </p>
+      </div>
+
+      <div class="card">
+        <form onsubmit="event.preventDefault(); alert('Thanks! Replace this with a real form handler (e.g., Formspree)');">
+          <div class="badge">Quick message</div>
+          <input type="text" name="name" placeholder="Your name" required />
+          <input type="email" name="email" placeholder="Your email" required />
+          <input type="text" name="topic" placeholder="What do you want to improve? (e.g., GTM, brand, AI)" />
+          <textarea name="message" placeholder="A few lines of context…"></textarea>
+          <button class="btn primary" type="submit">Send</button>
+          <div class="fineprint">This demo form doesn’t send anywhere yet — it’s a template.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>© <span id="year"></span> WingsTop. All rights reserved.</div>
+    <div class="mono">Strategy → Execution → Lift</div>
+  </footer>
+</main>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
